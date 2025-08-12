@@ -1,0 +1,13 @@
+import re
+RE_INVOICE_NO = re.compile(r"(invoice(?:\s*no\.?| #| number)[:\s]*)([\w\-\/]+)", re.I)
+RE_INVOICE_DATE = re.compile(r"(invoice\s*date|date)[:\s]*([0-9]{1,2}[\/\-][0-9]{1,2}[\/\-][0-9]{2,4})", re.I)
+RE_CUSTOMER = re.compile(r"(bill to|billed to|customer|client)[:\s]*([A-Za-z0-9&.,() \-]+)", re.I)
+RE_TOTAL = re.compile(r"(total(?:\s*amount)?)[^\d]+([0-9,]+(?:\.[0-9]{1,2})?)", re.I)
+RE_SUBTOTAL = re.compile(r"(subtotal)[^\d]+([0-9,]+(?:\.[0-9]{1,2})?)", re.I)
+RE_TAX = re.compile(r"(tax|gst|vat)[^\d]+([0-9,]+(?:\.[0-9]{1,2})?)", re.I)
+RE_SOW = re.compile(r"(SOW|Statement of Work)[^\w]?[:# ]*([A-Za-z0-9\-_/]+)", re.I)
+RE_WO  = re.compile(r"(WO|Work Order)[^\w]?[:# ]*([A-Za-z0-9\-_/]+)", re.I)
+RE_PO  = re.compile(r"(PO|Purchase Order)[^\w]?[:# ]*([A-Za-z0-9\-_/]+)", re.I)
+RE_RATE_ROW = re.compile(r"(?P<designation>[A-Za-z /&()+-]+)\s+(?P<currency>USD|INR|EUR)?\s*\$?(?P<rate>[0-9,]+(?:\.[0-9]{1,2})?)", re.I)
+RE_MILESTONE = re.compile(r"(milestone|deliverable)\s*(?P<code>[A-Za-z0-9\-_/]+)?\s*[:\- ]+\s*(?P<amount>[0-9,]+(?:\.[0-9]{1,2})?)", re.I)
+RE_PERIOD = re.compile(r"(effective|term|period).*?(?P<start>[0-9]{1,2}[\/\-][0-9]{1,2}[\/\-][0-9]{2,4}).*?(to|through|-).*?(?P<end>[0-9]{1,2}[\/\-][0-9]{1,2}[\/\-][0-9]{2,4})", re.I|re.S)

@@ -1,0 +1,19 @@
+matching:
+  prefer_id_over_name: true
+  name_fuzzy_threshold: 88
+  min_confidence_pass: 0.78
+  id_keywords: ["SOW", "WO", "Work Order", "PO", "Contract", "Agreement No", "MSA"]
+  customer_aliases: {}
+
+validation:
+  allow_rounding_diff: 0.5
+  duplicate_window_days: 120
+  required_invoice_fields: ["invoice_number","invoice_date","customer","total"]
+
+ocr:
+  enabled: true
+  tesseract_cmd: ""
+  lang: "eng"
+
+evidence:
+  capture_snippets: true
